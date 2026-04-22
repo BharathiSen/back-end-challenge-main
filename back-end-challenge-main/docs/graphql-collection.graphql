@@ -1,0 +1,111 @@
+# Use header: x-user-id: u-nick (or other seeded users)
+
+# 1) Get current user
+query Me {
+  me {
+    id
+    name
+    role
+    country
+    paymentMethod
+  }
+}
+
+# 2) List restaurants (country scoped for non-admin)
+query Restaurants {
+  restaurants {
+    id
+    name
+    country
+    menuItems {
+      id
+      name
+      price
+    }
+  }
+}
+
+# 3) List menu items for one restaurant
+query MenuItems {
+  menuItems(restaurantId: "r-ind-1") {
+    id
+    name
+    price
+    restaurant {
+      id
+      name
+      country
+    }
+  }
+}
+
+# 4) Create order
+mutation CreateOrder {
+  createOrder(
+    input: {
+      items: [
+        { menuItemId: "m-1", quantity: 2 }
+        { menuItemId: "m-2", quantity: 1 }
+      ]
+    }
+  ) {
+    id
+    status
+    country
+    total
+    items {
+      id
+      quantity
+      menuItem {
+        id
+        name
+        price
+      }
+    }
+  }
+}
+
+# 5) Place order (admin/manager only)
+mutation PlaceOrder {
+  placeOrder(orderId: "REPLACE_WITH_ORDER_ID") {
+    id
+    status
+    paidWith
+    total
+  }
+}
+
+# 6) Cancel order (admin/manager only)
+mutation CancelOrder {
+  cancelOrder(orderId: "REPLACE_WITH_ORDER_ID") {
+    id
+    status
+  }
+}
+
+# 7) Update payment method (admin only)
+mutation UpdatePaymentMethod {
+  updatePaymentMethod(userId: "u-thanos", paymentMethod: PAYPAL) {
+    id
+    name
+    paymentMethod
+  }
+}
+
+# 8) My orders
+query MyOrders {
+  myOrders {
+    id
+    status
+    country
+    total
+    paidWith
+    createdAt
+    items {
+      quantity
+      menuItem {
+        name
+      }
+    }
+  }
+}

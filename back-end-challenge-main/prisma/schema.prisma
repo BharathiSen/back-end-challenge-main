@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum Country {
+  INDIA
+  AMERICA
+}
+
+enum OrderStatus {
+  CREATED
+  PLACED
+  CANCELED
+}
+
+enum PaymentMethod {
+  CARD
+  UPI
+  PAYPAL
+}
+
+model User {
+  id            String        @id
+  name          String
+  role          Role
+  country       Country
+  paymentMethod PaymentMethod
+  orders        Order[]
+}
+
+model Restaurant {
+  id        String     @id
+  name      String
+  country   Country
+  menuItems MenuItem[]
+}
+
+model MenuItem {
+  id           String      @id
+  name         String
+  price        Float
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id])
+  orderItems   OrderItem[]
+}
+
+model Order {
+  id         String       @id @default(cuid())
+  userId     String
+  user       User         @relation(fields: [userId], references: [id])
+  country    Country
+  status     OrderStatus  @default(CREATED)
+  paidWith   PaymentMethod?
+  total      Float        @default(0)
+  items      OrderItem[]
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  menuItemId String
+  quantity   Int
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItem   MenuItem @relation(fields: [menuItemId], references: [id])
+}

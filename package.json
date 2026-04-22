@@ -1,0 +1,13 @@
+{
+  "name": "back-end-challenge-main-root",
+  "private": true,
+  "scripts": {
+    "dev": "cd back-end-challenge-main && npm run dev",
+    "build": "cd back-end-challenge-main && npm run build",
+    "start": "cd back-end-challenge-main && npm run start",
+    "typecheck": "cd back-end-challenge-main && npm run typecheck",
+    "prisma:generate": "cd back-end-challenge-main && npm run prisma:generate",
+    "db:push": "cd back-end-challenge-main && npm run db:push",
+    "db:seed": "cd back-end-challenge-main && npm run db:seed"
+  }
+}
